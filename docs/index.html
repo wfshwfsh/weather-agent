@@ -1,0 +1,39 @@
+<!doctype html>
+<html lang="zh-Hant">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="color-scheme" content="light">
+  <title>Weather Agent | 氣象監測</title>
+  <link rel="stylesheet" href="./style.css">
+  <script src="./config.js" defer></script>
+  <script src="./app.js" defer></script>
+</head>
+<body>
+  <main>
+    <header class="heading">
+      <div><div class="brand">WEATHER AGENT</div><h1 id="location">台北市</h1><p>雲端氣象資料監測</p></div>
+      <div class="actions"><span id="status" role="status" aria-live="polite">連線中…</span><button id="refresh">重新整理</button></div>
+    </header>
+    <p id="detail" class="notice" role="status">正在查詢 Supabase 資料庫。</p>
+    <section class="metrics" aria-label="最新氣象資料">
+      <article class="metric primary"><span>氣溫</span><strong id="temperature">—</strong><small id="weather">尚無資料</small></article>
+      <article class="metric"><span>相對濕度</span><strong id="humidity">—</strong><small>% RH</small></article>
+      <article class="metric"><span>體感溫度</span><strong id="feels">—</strong><small>攝氏</small></article>
+      <article class="metric"><span>風速</span><strong id="wind">—</strong><small>km/h</small></article>
+      <article class="metric"><span>降水量</span><strong id="rain">—</strong><small id="rain-interval">來源資料時間區間</small></article>
+    </section>
+    <section class="panel">
+      <div class="panel-head"><div><h2>氣溫趨勢</h2><p id="chart-caption">尚無資料</p></div>
+        <label>時間範圍 <select id="range"><option value="24">24 小時</option><option value="72">3 天</option><option value="168">7 天</option></select></label></div>
+      <canvas id="chart" height="270" role="img" aria-label="歷史氣溫折線圖"></canvas>
+      <div id="chart-empty" class="empty">等待氣象資料</div>
+    </section>
+    <section class="panel">
+      <div class="panel-head"><div><h2>歷史資料</h2><p id="count">0 筆</p></div></div>
+      <div class="table-wrap"><table><thead><tr><th>來源時間（台北）</th><th>氣溫 °C</th><th>濕度 %</th><th>風速 km/h</th><th>降水 mm</th></tr></thead><tbody id="history"></tbody></table></div>
+    </section>
+    <footer>氣象來源：<a href="https://open-meteo.com/" rel="noopener noreferrer">Open-Meteo</a>（模式氣象資料，非測站實測） · 每分鐘重新查詢資料庫</footer>
+  </main>
+</body>
+</html>
